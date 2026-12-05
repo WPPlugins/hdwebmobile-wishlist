@@ -4,7 +4,7 @@
  * Plugin Name: HDWebmobile Wishlist
  * Plugin URI: https://hdwebmobile.com/plugins/hdwebmobile-wishlist/
  * Description: Let customers save products to a wishlist. Built and verified against WooCommerce's block-based Shop page, not just classic themes.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: htrxuan - Han Tran
  * Author URI: https://hdwebmobile.com/
  * License: GPLv2 or later
@@ -13,7 +13,7 @@
  * Domain Path: /languages
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
- * Requires at least: 6.9
+ * Requires at least: 6.4
  */
 
 namespace htrxuan\hdwish;
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HDWISH_VERSION', '1.0.1');
+define('HDWISH_VERSION', '1.0.2');
 define('HDWISH_PLUGIN_FILE', __FILE__);
 define('HDWISH_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HDWISH_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -34,6 +34,7 @@ register_activation_hook(__FILE__, array(HDWISH_Activator::class, 'activate'));
 add_action('before_woocommerce_init', function () {
     if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', HDWISH_PLUGIN_FILE, true);
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', HDWISH_PLUGIN_FILE, true);
     }
 });
 
